@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gamage Bikes - Premium Indian and Japanese Motorcycles. Quality bikes for every rider.">
+    <meta name="keywords" content="motorbikes, motorcycles, Indian bikes, Japanese bikes, Gamage Bikes, Honda, Yamaha, Bajaj, TVS">
+    <title>Gamage Bikes - Premium Motorcycles</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================
+           GAMAGE BIKES - MAIN STYLESHEET
+           Modern, Professional & Responsive Design
+           ============================================ */
+
+        /* CSS Variables - Easy to customize colors */
+        :root {
+            --primary-color: #e63946;        /* Brand Red */
+            --secondary-color: #1d3557;      /* Dark Blue */
+            --accent-color: #f4a261;         /* Orange accent */
+            --light-bg: #f1faee;            /* Light background */
+            --dark-bg: #1d3557;             /* Dark background */
+            --text-dark: #2b2d42;           /* Main text color */
+            --text-light: #ffffff;          /* Light text */
+            --gray: #8d99ae;                /* Gray elements */
+            --transition: all 0.3s ease;    /* Smooth transitions */
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for navigation */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================
+           NAVIGATION BAR
+           Fixed top, responsive mobile menu
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-dark);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           HERO SECTION
+           Full-screen banner with slider
+           ============================================ */
+        .hero {
+            margin-top: 70px;
+            height: 90vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Overlay gradient for better text readability */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(29,53,87,0.9) 0%, rgba(230,57,70,0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--text-light);
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content .slogan {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Slider Navigation Dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* ============================================
+           BUTTONS
+           Primary and secondary button styles
+           ============================================ */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(230,57,70,0.4);
+        }
+
+        .btn-primary:hover {
+            background: #d62839;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230,57,70,0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--secondary-color);
+        }
+
+        .btn-contact {
+            background: var(--secondary-color);
+            color: var(--text-light);
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-contact:hover {
+            background: var(--primary-color);
+        }
+
+        /* ============================================
+           SECTIONS GENERAL STYLES
+           ============================================ */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           BIKE CATALOG SECTION
+           Grid layout for bike cards
+           ============================================ */
+        .catalog {
+            background: white;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Bike Grid */
+        .bike-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .bike-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .bike-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .bike-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .bike-card:hover .bike-image img {
+            transform: scale(1.1);
+        }
+
+        .bike-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .bike-info {
+            padding: 25px;
+        }
+
+        .bike-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .bike-price {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .bike-specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .bike-specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           Form and contact info layout
+           ============================================ */
+        .contact {
+            background: linear-gradient(135deg, var(--light-bg) 0%, white 100%);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .info-content p,
+        .info-content a {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .info-content a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--secondary-color);
+            color: var(--text-light);
+            padding: 60px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           Mobile and tablet breakpoints
+           ============================================ */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero {
+                min-height: 500px;
+                height: auto;
+                padding: 100px 0;
+            }
+
+            .bike-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION BAR
+         Fixed position, smooth scroll links
+         ============================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-motorcycle"></i>
+                Gamage Bikes
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#catalog">Bikes</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         Auto-sliding banner with business info
+         ============================================ -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920');">
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1920');">
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=1920');">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Gamage Bikes</h1>
+            <p class="slogan">Ride Your Dreams - Premium Indian & Japanese Motorcycles</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">View Bikes</a>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         Business history and features
+         ============================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About Gamage Bikes</h2>
+                <p>Your trusted partner for quality motorcycles since day one</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>Welcome to <strong>Gamage Bikes</strong>, your premier destination for high-quality motorcycles in Sri Lanka. We specialize in providing both Indian and Japanese bikes that combine performance, reliability, and style.</p>
+                    
+                    <p>Whether you're a daily commuter looking for fuel efficiency or an enthusiast seeking power and performance, we have the perfect ride for you. We also feature carefully selected bikes from trusted third-party sellers, ensuring you have access to the widest range of options.</p>
+                    
+                    <p>Our commitment to customer satisfaction and transparent dealings has made us a trusted name in the motorcycle community.</p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Quality Assured</h4>
+                                <p>Every bike inspected</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <div>
+                                <h4>Best Prices</h4>
+                                <p>Competitive rates</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Expert Support</h4>
+                                <p>Professional advice</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Trusted Sellers</h4>
+                                <p>Verified partners</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee13?w=800" alt="Motorcycle Showroom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BIKE CATALOG SECTION
+         Filterable grid with three categories
+         ============================================ -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Bike Collection</h2>
+                <p>Explore our diverse range of motorcycles from top brands</p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="category-tabs fade-in">
+                <button class="tab-btn active" onclick="filterBikes('all')">All Bikes</button>
+                <button class="tab-btn" onclick="filterBikes('indian')">Indian Bikes</button>
+                <button class="tab-btn" onclick="filterBikes('japanese')">Japanese Bikes</button>
+                <button class="tab-btn" onclick="filterBikes('thirdparty')">Other Sellers</button>
+            </div>
+
+            <!-- Bike Grid -->
+            <div class="bike-grid" id="bikeGrid">
+                
+                <!-- INDIAN BIKES -->
+                <div class="bike-card indian fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1622185135505-2d795043dfdf?w=600" alt="Bajaj Pulsar">
+                        <span class="bike-badge">Indian</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Bajaj Pulsar NS200</h3>
+                        <div class="bike-price">LKR 850,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 200cc</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-road"></i> 5,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Bajaj Pulsar NS200')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card indian fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Royal Enfield">
+                        <span class="bike-badge">Indian</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Royal Enfield Classic 350</h3>
+                        <div class="bike-price">LKR 1,200,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 350cc</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                            <span><i class="fas fa-road"></i> 8,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Royal Enfield Classic 350')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card indian fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="TVS Apache">
+                        <span class="bike-badge">Indian</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>TVS Apache RTR 200</h3>
+                        <div class="bike-price">LKR 780,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 200cc</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-road"></i> 3,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('TVS Apache RTR 200')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <!-- JAPANESE BIKES -->
+                <div class="bike-card japanese fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1615172282427-9a57e693e912?w=600" alt="Honda CBR">
+                        <span class="bike-badge">Japanese</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Honda CBR 250R</h3>
+                        <div class="bike-price">LKR 1,450,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 250cc</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-road"></i> 2,500 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Honda CBR 250R')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card japanese fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Yamaha R15">
+                        <span class="bike-badge">Japanese</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha YZF-R15 V4</h3>
+                        <div class="bike-price">LKR 1,100,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 155cc</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                            <span><i class="fas fa-road"></i> 1,200 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Yamaha YZF-R15 V4')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card japanese fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="Suzuki Gixxer">
+                        <span class="bike-badge">Japanese</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Suzuki Gixxer SF 250</h3>
+                        <div class="bike-price">LKR 1,250,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 250cc</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                            <span><i class="fas fa-road"></i> 6,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Suzuki Gixxer SF 250')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <!-- THIRD PARTY BIKES -->
+                <div class="bike-card thirdparty fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=600" alt="KTM Duke">
+                        <span class="bike-badge">Partner</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>KTM Duke 200</h3>
+                        <div class="bike-price">LKR 950,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 200cc</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                            <span><i class="fas fa-road"></i> 10,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('KTM Duke 200')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card thirdparty fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee13?w=600" alt="Kawasaki Ninja">
+                        <span class="bike-badge">Partner</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Kawasaki Ninja 300</h3>
+                        <div class="bike-price">LKR 2,100,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 300cc</span>
+                            <span><i class="fas fa-calendar"></i> 2021</span>
+                            <span><i class="fas fa-road"></i> 15,000 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Kawasaki Ninja 300')">Contact to Buy</button>
+                    </div>
+                </div>
+
+                <div class="bike-card thirdparty fade-in">
+                    <div class="bike-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Benelli TNT">
+                        <span class="bike-badge">Partner</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Benelli TNT 300</h3>
+                        <div class="bike-price">LKR 1,800,000</div>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-tachometer-alt"></i> 300cc</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                            <span><i class="fas fa-road"></i> 8,500 km</span>
+                        </div>
+                        <button class="btn btn-contact" onclick="openContact('Benelli TNT 300')">Contact to Buy</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         Form with validation and contact details
+         ============================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Get In Touch</h2>
+                <p>Ready to ride? Contact us today for inquiries and test rides</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Contact Form -->
+                <div class="contact-form fade-in">
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.
+                    </div>
+                    
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error-message" id="nameError">Please enter your name</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="emailError">Please enter a valid email</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <span class="error-message" id="phoneError">Please enter your phone number</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                            <span class="error-message" id="messageError">Please enter your message</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info fade-in">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Phone</h3>
+                            <a href="tel:0784246224">078 424 6224</a>
+                            <p>Available during working hours</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <a href="mailto:menuraminith909@gmail.com">menuraminith909@gmail.com</a>
+                            <p>We reply within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Working Hours</h3>
+                            <p><strong>Monday - Friday</strong><br>
+                            7:00 AM - 10:00 PM<br>
+                            <em>Weekends by appointment</em></p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Location</h3>
+                            <p>Visit our showroom for the best selection of bikes and personalized service.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         Site map, social links, copyright
+         ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-motorcycle"></i> Gamage Bikes</h3>
+                <p>Your trusted destination for premium Indian and Japanese motorcycles. Quality bikes, competitive prices, and exceptional service since our establishment.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#catalog">Bike Catalog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Bike Categories</h4>
+                <ul>
+                    <li><a href="#" onclick="filterBikes('indian')">Indian Bikes</a></li>
+                    <li><a href="#" onclick="filterBikes('japanese')">Japanese Bikes</a></li>
+                    <li><a href="#" onclick="filterBikes('thirdparty')">Partner Bikes</a></li>
+                    <li><a href="#contact">Sell Your Bike</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 078 424 6224</li>
+                    <li><i class="fas fa-envelope"></i> menuraminith909@gmail.com</li>
+                    <li><i class="fas fa-clock"></i> Mon-Fri: 7AM-10PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gamage Bikes. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary-color);"></i> for riders</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         All interactive functionality
+         ============================================ -->
+    <script>
+        /* ============================================
+           MOBILE NAVIGATION TOGGLE
+           Show/hide menu on mobile devices
+           ============================================ */
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Animate hamburger to X
+            const spans = mobileToggle.querySelectorAll('span');
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const spans = mobileToggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        /* ============================================
+           HERO SLIDER
+           Auto-rotating banner images
+           ============================================ */
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+                dots[i].classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        function currentSlide(index) {
+            currentIndex = index;
+            showSlide(currentIndex);
+        }
+
+        // Auto-advance slides every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        /* ============================================
+           BIKE FILTERING SYSTEM
+           Show/hide bikes by category
+           ============================================ */
+        function filterBikes(category) {
+            const cards = document.querySelectorAll('.bike-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            // Update active button
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category) || 
+                    (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter cards with animation
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+
+            // Scroll to catalog section if clicked from footer
+            if (window.scrollY > document.getElementById('catalog').offsetTop + 500) {
+                document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /* ============================================
+           CONTACT FORM HANDLING
+           Validation and submission
+           ============================================ */
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Get form elements
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const message = document.getElementById('message');
+            
+            let isValid = true;
+
+            // Validation
+            if (name.value.trim() === '') {
+                showError('nameError', name);
+                isValid = false;
+            } else {
+                hideError('nameError', name);
+            }
+
+            if (email.value.trim() === '' || !email.value.includes('@')) {
+                showError('emailError', email);
+                isValid = false;
+            } else {
+                hideError('emailError', email);
+            }
+
+            if (phone.value.trim() === '') {
+                showError('phoneError', phone);
+                isValid = false;
+            } else {
+                hideError('phoneError', phone);
+            }
+
+            if (message.value.trim() === '') {
+                showError('messageError', message);
+                isValid = false;
+            } else {
+                hideError('messageError', message);
+            }
+
+            if (isValid) {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+
+                // In a real implementation, you would send data to server here
+                console.log('Form submitted:', {
+                    name: name.value,
+                    email: email.value,
+                    phone: phone.value,
+                    message: message.value
+                });
+            }
+        }
+
+        function showError(errorId, inputElement) {
+            document.getElementById(errorId).style.display = 'block';
+            inputElement.style.borderColor = 'var(--primary-color)';
+        }
+
+        function hideError(errorId, inputElement) {
+            document.getElementById(errorId).style.display = 'none';
+            inputElement.style.borderColor = '#e0e0e0';
+        }
+
+        // Pre-fill contact form when clicking "Contact to Buy"
+        function openContact(bikeName) {
+            const messageField = document.getElementById('message');
+            messageField.value = `Hi, I am interested in purchasing the ${bikeName}. Please provide more details.`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            messageField.focus();
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+           Fade in elements when scrolling
+           ============================================ */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ============================================
+           NAVBAR SCROLL EFFECT
+           Add shadow on scroll
+           ============================================ */
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Initialize - show all bikes
+        filterBikes('all');
+    </script>
+
+</body>
+</html>
